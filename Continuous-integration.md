@@ -1,6 +1,19 @@
+Continuous integration (CI) is the practice of merging all developer working copies to a remote repository several times a day. 
+
+CI system automatically builds and tests code.
+Now two independent systems work as CI systems:
+* [Jenkins CI](http://opensdl-jenkins.luxoft.com:8080/) 
+* [Travis](https://travis-ci.org/smartdevicelink/sdl_core/pull_requests)
+
+Travis is free online CI system and has limit for running job longer than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). 
+
+Jenkins run as dedicated server and it is able to build and test jobs with configured scheduler or after repository updates.
+
 Regression testing is a type of software testing that ensures that previously developed and tested software still performs the same way after it is changed or interfaced with other software. Changes may include software enhancements, patches, configuration changes, etc. During regression testing, new software bugs or regressions may be uncovered. Sometimes a software change-impact analysis is performed to determine which areas could be affected by the proposed changes. These areas may include functional and non-functional areas of the system. 
 
 The purpose of regression testing is to ensure that changes such as those mentioned above have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
+
+
 
 Regression tests run weekly on [Jenkins CI server](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/). CI runs 3 builds with policies and then each build triggers appropriate test.
 

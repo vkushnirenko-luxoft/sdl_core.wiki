@@ -5,7 +5,13 @@ Now two independent systems work as CI systems:
 * [Jenkins CI](http://opensdl-jenkins.luxoft.com:8080/) 
 * [Travis](https://travis-ci.org/smartdevicelink/sdl_core/pull_requests)
 
-Travis is free online CI system and has limit for running job longer than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). 
+Travis is free online CI system and has limit for running job longer than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). This file run next steps:
+* check code style
+* static C/C++ code analysis
+* build
+* unit tests
+* send emails 
+* publishes Pull Request status
 
 Jenkins run as dedicated server and it is able to build and test jobs with configured scheduler or after repository updates.
 

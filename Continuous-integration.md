@@ -19,9 +19,20 @@ CI system is used to automate above steps. To be sure that CI system works prope
 This is free on-line CI system and has limit for running job more than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). 
 
 # Jenkins 
-This runs as dedicated server. It can build and test jobs.
+This runs as dedicated server. It can build and test jobs. 
 
-Regression testing is a type of software testing that ensures that previously developed and tested software still performs the same way after it is changed or interfaced with other software. Changes may include software enhancements, patches, configuration changes, etc. During regression testing, new software bugs or regressions may be uncovered. Sometimes a software change-impact analysis is performed to determine which areas could be affected by the proposed changes. These areas may include functional and non-functional areas of the system. 
+There are sets of 3 build jobs for each feature on Jenkins CI as shown in next list:
+
+|Job                |   Description             |  Triggered test jobs |
+|:----------------------|---------------------------|------------------|
+|NIGHTLY_feature    | Compiles code and runs every night checks style, static analyze, unit tests | NIGHTLY_ATF_feature, NIGHTLY_ATF_feature_Smoke   |
+|PR_feature         | Compiles code and runs after pull request created from fork branch into smartdevicelink feature branch | PR_ATF_feature_Smoke|
+|PUSH_feature       | Compiles code and runs with pushing commit into feature branch | PUSH_ATF_feature, PUSH_ATF_feature_Smoke |
+
+Test jobs download application, start it and run tests.
+
+# Regression testing 
+This is a type of software testing that ensures that previously developed and tested software still performs the same way after it is changed or interfaced with other software. Changes may include software enhancements, patches, configuration changes, etc. During regression testing, new software bugs or regressions may be uncovered. Sometimes a software change-impact analysis is performed to determine which areas could be affected by the proposed changes. These areas may include functional and non-functional areas of the system. 
 
 The purpose of regression testing is to ensure that changes such as those mentioned above have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
 

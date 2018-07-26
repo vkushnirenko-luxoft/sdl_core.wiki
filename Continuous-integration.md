@@ -1,19 +1,25 @@
-Continuous integration (CI) is the practice of merging all developer working copies to a remote repository several times a day. 
+**Continuous integration** (CI) is the practice of merging all developer working copies to a remote repository several times a day. 
 
-CI system automatically builds and tests code.
-Now two independent systems work as CI systems:
+The structure of Github repository consists of branches: master, develop, releases, features and fixes. The main branch for development named develop. New branches created from develop and push ready features into develop as well. From develop release engineer creates releases and merges into master.
+
+To check whether branch can be merged into develop it is necessary to run after merging:
+- check of code style which helps to ensure that the code that adheres to a coding standard, 
+- static analyze of code which helps to ensure that the code adheres to industry standards,
+- compilation with different modifications,
+- unit testing which validates that each unit of the software performs as designed, 
+- smoke testing which shows that application can start,
+- testing of product which shows that feature works properly.
+- regression testing which shows that other features still work.
+
+CI system is used to automate above steps. To be sure that CI system works properly, two independent systems work at the same time:
 * [Jenkins CI](http://opensdl-jenkins.luxoft.com:8080/) 
 * [Travis](https://travis-ci.org/smartdevicelink/sdl_core/pull_requests)
 
-Travis is free online CI system and has limit for running job longer than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). This file run next steps:
-* check code style
-* static C/C++ code analysis
-* build
-* unit tests
-* send emails 
-* publishes Pull Request status
+# Travis
+This is free on-line CI system and has limit for running job more than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). 
 
-Jenkins run as dedicated server and it is able to build and test jobs with configured scheduler or after repository updates.
+# Jenkins 
+This runs as dedicated server. It can build and test jobs.
 
 Regression testing is a type of software testing that ensures that previously developed and tested software still performs the same way after it is changed or interfaced with other software. Changes may include software enhancements, patches, configuration changes, etc. During regression testing, new software bugs or regressions may be uncovered. Sometimes a software change-impact analysis is performed to determine which areas could be affected by the proposed changes. These areas may include functional and non-functional areas of the system. 
 

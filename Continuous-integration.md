@@ -17,17 +17,25 @@ This ensures that the code adheres to a coding style and executed by the command
 ```
 ./tools/infrastructure/check_style.sh
 ```
-// AKutsan : Specify list of jobs that checks it on develop branch 
+Jobs which run code style:
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/) develop_push_fast
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/) OpenSDL_PR
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) develop_nightly_coverage
 
 ## Static analyze
 Helps to ensure that the code adheres to industry standards
 ```
 cppcheck --force -isrc/3rd_party -isrc/3rd_party-static --quiet --error-exitcode=1 src
 ```
-// AKutsan : 3rd party libraries should no be checked for a style. 
+Keys `-isrc/3rd_party -isrc/3rd_party-static` mean that 3rd party libraries should no be checked for a style
 
+Jobs which run static analyze:
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/) develop_push_fast
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/) OpenSDL_PR
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) develop_nightly_coverage
 
 ## Compilation
+Compiling source code. It is performed by all jobs.
 ```
 mkdir build && cd build
 cmake ..
@@ -35,34 +43,55 @@ make && make install
 ```
 Compilation should be performed with different keys:
 
- *BUILD_TESTS:
-   - ON
-   - OFF
--DEXTENDED_POLICY=EXTERNAL_PROPRIETARY
--DEXTENDED_POLICY=HTTP
--DEXTENDED_POLICY=PROPRIETARY
+```
+BUILD_TESTS {ON OFF}
+DEXTENDED_POLICY {EXTERNAL_PROPRIETARY HTTP PROPRIETARY}
+ENABLE_LOG {ON OFF}
+ENABLE_SECURITY {ON OFF}
+```
+
+All of that keys in all combinations run by job [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/) develop_weekly_multibuild - totally 24 builds.
 
 Example:
 ```
 cmake .. -DBUILD_TESTS=ON -DEXTENDED_POLICY=EXTERNAL_PROPRIETARY
 ```
-// AKutsan Specity what jobs run this checks and when
 
 ## Unit testing
-Validates that each unit of the software performs as designed. 
-// AKutsan : need to specufy that cmake should be performed with  -DBUILD_TESTS=ON
+Validating that each unit of the software performs as designed. 
+
 ```
+cmake .. -DBUILD_TESTS=ON
+make && make install
 make test
 ```
+Unit testing are performed by jobs:
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/) develop_push_unit_tests
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/) OpenSDL_PR
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) develop_nightly_coverage
 
 ## Smoke testing
-Executes ([smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt)) that aim at ensuring that the most important functions work
+Executing the list of tests [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) [smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt) that aim at ensuring that the most important functions work.
+
+Triggered by: 
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/) develop_push_build
+* [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) develop_nightly
 
 ## Testing
-Shows that feature works properly.
+Executing the list of feature tests. The listed in [test sets](https://github.com/smartdevicelink/sdl_atf_test_scripts/tree/develop/test_sets).
+
+Performed by feature jobs. Does not start on `develop`
 
 ## Regression testing 
-Shows that other features still work.
+Checking that other features work.
+
+Run next test set:
+
+| ATF test Status | Test set | EXTENDED_POLICY | Build Status |
+|--------------|----------|-----------------|-------------|
+| [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths) | policies_happy_paths_EXTERNAL_PROPRIETARY.txt | EXTERNAL_PROPRIETARY | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY/) |
+| [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP_ATF_happy_paths/) | policies_happy_paths_HTTP.txt | HTTP | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP/) |
+| [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_happy_paths/) <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO/) <br/>[![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_policies_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_policies_smoke/) <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_smoke/) | policies_happy_paths_PROPRIETARY.txt <br/> rc_CLIMATE_RADIO.txt <br/> policies_smoke.txt <br/> smoke_tests.txt | PROPRIETARY | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY/) |
 
 # Why CI system?
 
@@ -92,7 +121,7 @@ The list of checks on Jenkins CI system of the `develop` by [link](http://opensd
 | develop_push_unit_tests <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/)  | Every push into "develop"  | Compiles with key `-DBUILD_TESTS=ON` and runs unit tests  |
 | develop_nightly <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) | Every night | Builds with key -DBUILD_TESTS=OFF and runs [tests for delivered features](http://opensdl-jenkins.luxoft.com:8080/view/%20delivered%20features/) and smoke tests [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) |
 | develop_nightly_coverage <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) | Every night  | Checks code style, static analyze, compiles with key -DBUILD_TESTS=ON, unit tests, unit tests coverage  |
-| develop_weekly_multibuild <br/>[![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles with keys: <br/>`-DEXTENDED_POLICY=PROPRIETARY`<br/> `-DEXTENDED_POLICY=EXTERNAL_PROPRIETARY`<br/> `-DEXTENDED_POLICY=HTTP`<br/> `-DBUILD_TESTS=ON`<br/> `-DBUILD_TESTS=OFF`<br/> `-DENABLE_LOG=ON`<br/> `-DENABLE_LOG=OFF`<br/> `-DENABLE_SECURITY=ON`<br/> `-DENABLE_SECURITY=OFF`<br/> totally 24 builds |
+| develop_weekly_multibuild <br/>[![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles code with keys: <br/>`EXTENDED_POLICY {PROPRIETARY, EXTERNAL_PROPRIETARY, HTTP}`<br/> `BUILD_TESTS {ON OFF}`<br/> `ENABLE_LOG {ON OFF}`<br/> `ENABLE_SECURITY {ON OFF}` - totally 24 builds |
 
 
 

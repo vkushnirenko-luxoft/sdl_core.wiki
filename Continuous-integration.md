@@ -7,22 +7,27 @@ The main criteria of proper working development team is the branch "develop" is 
 - static analyze of code
 - compilation
 - unit testing
-- smoke testing
-- testing of product which shows that feature works properly
-- regression testing which shows that other features still work.
+- smoke testing // AKutsan : Need additional expalanation what is smoke testing
+- testing of product which shows that feature works properly // AKutsan : Not actual for develop
+- regression testing which shows that delivered features work properly. 
 
 Let's look at each item in more detail.
 
 ## Code style checking
-This ensures that the code adheres to a coding standard and executed by the command
+This ensures that the code adheres to a coding style and executed by the command
 ```
 ./tools/infrastructure/check_style.sh
 ```
+// AKutsan : Specify list of jobs that checks it on develop branch 
+
 ## Static analyze
 Helps to ensure that the code adheres to industry standards
 ```
 cppcheck --force -isrc/3rd_party -isrc/3rd_party-static --quiet --error-exitcode=1 src
 ```
+// AKutsan : 3rd party libraries should no be checked for a style. 
+
+
 ## Compilation
 ```
 mkdir build && cd build
@@ -30,20 +35,23 @@ cmake ..
 make && make install
 ```
 Compilation should be performed with different keys:
-```
--DBUILD_TESTS=ON
--DBUILD_TESTS=OFF
+
+ *BUILD_TESTS:
+   - ON
+   - OFF
 -DEXTENDED_POLICY=EXTERNAL_PROPRIETARY
 -DEXTENDED_POLICY=HTTP
 -DEXTENDED_POLICY=PROPRIETARY
-```
+
 Example:
 ```
 cmake .. -DBUILD_TESTS=ON -DEXTENDED_POLICY=EXTERNAL_PROPRIETARY
 ```
+// AKutsan Specity what jobs run this checks and when
 
 ## Unit testing
 Validates that each unit of the software performs as designed. 
+// AKutsan : need to specufy that cmake should be performed with  -DBUILD_TESTS=ON
 ```
 make test
 ```
@@ -67,7 +75,7 @@ CI system is used to:
 
 To be sure that CI system works properly, two independent systems work at the same time:
 * [Jenkins CI](http://opensdl-jenkins.luxoft.com:8080/) 
-* [Travis](https://travis-ci.org/smartdevicelink/sdl_core/pull_requests)
+* [Travis](https://travis-ci.org/smartdevicelink/sdl_core)
 
 # Travis
 This is free on-line CI system and has limit for running job more than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). 

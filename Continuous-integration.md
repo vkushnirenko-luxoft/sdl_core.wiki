@@ -2,16 +2,64 @@
 
 The structure of Github repository consists of branches: master, develop, releases, features and fixes. The main branch for development named develop. New branches created from develop and push ready features into develop as well. From develop release engineer creates releases and merges into master.
 
-To check whether branch can be merged into develop it is necessary to run after merging:
-- check of code style which helps to ensure that the code that adheres to a coding standard, 
-- static analyze of code which helps to ensure that the code adheres to industry standards,
-- compilation with different modifications,
-- unit testing which validates that each unit of the software performs as designed, 
-- smoke testing which shows that application can start,
-- testing of product which shows that feature works properly.
+The main criteria of proper working development team is branch "develop" is able to be compiled and passes all necessary tests:
+- code style checking
+- static analyze of code
+- compilation
+- unit testing
+- smoke testing
+- testing of product which shows that feature works properly
 - regression testing which shows that other features still work.
 
-CI system is used to automate above steps. To be sure that CI system works properly, two independent systems work at the same time:
+Let's look at each item in more detail.
+
+## Code style checking
+This ensures that the code adheres to a coding standard and executed by the command
+```
+./tools/infrastructure/check_style.sh
+```
+## Static analyze
+Helps to ensure that the code adheres to industry standards
+```
+cppcheck --force -isrc/3rd_party -isrc/3rd_party-static --quiet --error-exitcode=1 src
+```
+## Compilation
+```
+mkdir build && cd build
+cmake ..
+make && make install
+```
+Compilation should be performed with different keys:
+```
+-DBUILD_TESTS=ON
+-DBUILD_TESTS=OFF
+-DEXTENDED_POLICY=EXTERNAL_PROPRIETARY
+-DEXTENDED_POLICY=HTTP
+-DEXTENDED_POLICY=PROPRIETARY
+```
+
+## Unit testing
+Validates that each unit of the software performs as designed. 
+```
+make test
+```
+
+## Smoke testing
+Shows that application can start.
+
+## Testing
+Shows that feature works properly.
+
+## Regression testing 
+Shows that other features still work.
+
+CI system can be used to:
+- automate processes described above
+- use identical environment
+- send email notifications
+- show and save results on public place.
+
+The advantages of CI are that all checks pass on the same environmentю CI system automates above steps. To be sure that CI system works properly, two independent systems work at the same time:
 * [Jenkins CI](http://opensdl-jenkins.luxoft.com:8080/) 
 * [Travis](https://travis-ci.org/smartdevicelink/sdl_core/pull_requests)
 

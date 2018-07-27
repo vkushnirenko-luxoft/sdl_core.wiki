@@ -88,22 +88,9 @@ The list of checks on Jenkins CI system of the "develop" by [link](http://opensd
 | [OpenSDL_PR](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/)  | Every pull request into `develop` (creation, pushing commit or phrase `Rebuild required` | Checks style, static_analyze, compilation, unit tests  |
 | [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) | Triggered by build  job [develop_push_build](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/) | Performs tests from [smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt) |
 
-There are sets of 3 build jobs for each feature on Jenkins CI as shown in next list:
-
-|Job                |   Description             |  Triggered test jobs |
-|:----------------------|---------------------------|------------------|
-|NIGHTLY_feature    | Compiles code and runs every night checks style, static analyze, unit tests | NIGHTLY_ATF_feature, NIGHTLY_ATF_feature_Smoke   |
-|PR_feature         | Compiles code and runs after pull request created from fork branch into smartdevicelink feature branch | PR_ATF_feature_Smoke|
-|PUSH_feature       | Compiles code and runs with pushing commit into feature branch | PUSH_ATF_feature, PUSH_ATF_feature_Smoke |
-
-Test jobs download application, start it and run tests.
-
 # Regression testing 
-This is a type of software testing that ensures that previously developed and tested software still performs the same way after it is changed or interfaced with other software. Changes may include software enhancements, patches, configuration changes, etc. During regression testing, new software bugs or regressions may be uncovered. Sometimes a software change-impact analysis is performed to determine which areas could be affected by the proposed changes. These areas may include functional and non-functional areas of the system. 
 
-The purpose of regression testing is to ensure that changes such as those mentioned above have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
-
-
+The purpose of regression testing is to ensure that changes have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
 
 Regression tests run weekly on [Jenkins CI server](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/). CI runs 3 builds with policies and then each build triggers appropriate test.
 

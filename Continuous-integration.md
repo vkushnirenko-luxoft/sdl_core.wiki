@@ -57,19 +57,6 @@ Shows that feature works properly.
 ## Regression testing 
 Shows that other features still work.
 
-The list of checks on Jenkins CI system of the "develop" by [link](http://opensdl-jenkins.luxoft.com:8080/view/develop/):
-
-| Job | Trigger | Description |
-|---|---|---|
-| [develop_nightly](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) | Every night | Builds with key -DBUILD_TESTS=OFF and runs [tests for delivered features](http://opensdl-jenkins.luxoft.com:8080/view/%20delivered%20features/) |
-| [develop_nightly_coverage](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/)  | Every night  | Checks code style, static analyze, compiles with key -DBUILD_TESTS=ON, unit tests, unit tests coverage  |
-| [develop_push_build](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/)  | Every push into "develop" | Compiles with key (-DBUILD_TESTS=OFF) and runs smoke tests [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) |
-| [develop_push_fast](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/)  | Every push into "develop"  | Runs check style, static analyze  |
-| [develop_push_unit_tests](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/)  | Every push into "develop"  | Compiles with key `-DBUILD_TESTS=ON` and runs unit tests  |
-| [develop_weekly_multibuild](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles with keys: <br/>`-DEXTENDED_POLICY=PROPRIETARY`<br/> `-DEXTENDED_POLICY=EXTERNAL_PROPRIETARY`<br/> `-DEXTENDED_POLICY=HTTP`<br/> `-DBUILD_TESTS=ON`<br/> `-DBUILD_TESTS=OFF`<br/> `-DENABLE_LOG=ON`<br/> `-DENABLE_LOG=OFF`<br/> `-DENABLE_SECURITY=ON`<br/> `-DENABLE_SECURITY=OFF`<br/> totally 24 builds |
-| [OpenSDL_PR](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/)  | Every pull request into `develop` (creation, pushing commit or phrase `Rebuild required` | Checks style, static_analyze, compilation, unit tests  |
-| [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) | Triggered by build  job [develop_push_build](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/) | Performs tests from [smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt) |
-
 # Why CI system?
 
 CI system is used to:
@@ -86,9 +73,20 @@ To be sure that CI system works properly, two independent systems work at the sa
 This is free on-line CI system and has limit for running job more than 50 minutes. Travis do not run test jobs. It configured as a file in source code [.travis.yml](https://github.com/smartdevicelink/sdl_core/blob/develop/.travis.yml). 
 
 # Jenkins 
-This runs as dedicated server. It can build and test jobs. 
+This runs as dedicated server. It can build and test jobs without limitations. 
 
+The list of checks on Jenkins CI system of the "develop" by [link](http://opensdl-jenkins.luxoft.com:8080/view/develop/):
 
+| Job | Trigger | Description |
+|---|---|---|
+| [develop_nightly](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) | Every night | Builds with key -DBUILD_TESTS=OFF and runs [tests for delivered features](http://opensdl-jenkins.luxoft.com:8080/view/%20delivered%20features/) |
+| [develop_nightly_coverage](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/)  | Every night  | Checks code style, static analyze, compiles with key -DBUILD_TESTS=ON, unit tests, unit tests coverage  |
+| [develop_push_build](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/)  | Every push into "develop" | Compiles with key (-DBUILD_TESTS=OFF) and runs smoke tests [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) |
+| [develop_push_fast](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/)  | Every push into "develop"  | Runs check style, static analyze  |
+| [develop_push_unit_tests](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/)  | Every push into "develop"  | Compiles with key `-DBUILD_TESTS=ON` and runs unit tests  |
+| [develop_weekly_multibuild](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles with keys: <br/>`-DEXTENDED_POLICY=PROPRIETARY`<br/> `-DEXTENDED_POLICY=EXTERNAL_PROPRIETARY`<br/> `-DEXTENDED_POLICY=HTTP`<br/> `-DBUILD_TESTS=ON`<br/> `-DBUILD_TESTS=OFF`<br/> `-DENABLE_LOG=ON`<br/> `-DENABLE_LOG=OFF`<br/> `-DENABLE_SECURITY=ON`<br/> `-DENABLE_SECURITY=OFF`<br/> totally 24 builds |
+| [OpenSDL_PR](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/)  | Every pull request into `develop` (creation, pushing commit or phrase `Rebuild required` | Checks style, static_analyze, compilation, unit tests  |
+| [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) | Triggered by build  job [develop_push_build](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/) | Performs tests from [smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt) |
 
 There are sets of 3 build jobs for each feature on Jenkins CI as shown in next list:
 

@@ -83,7 +83,12 @@ Executing the list of feature tests. The listed in [test sets](https://github.co
 Performed by feature jobs. Does not start on `develop`
 
 ## Regression testing 
-Checking that other features work.
+The purpose of regression testing is to ensure that changes have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
+
+Regression tests run weekly on [Jenkins CI server](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/). CI runs 3 builds with different policies and then each build triggers appropriate test.
+* EXTERNAL_PROPRIETARY
+* HTTP
+* PROPRIETARY
 
 Run next test set:
 
@@ -115,54 +120,10 @@ The list of checks on Jenkins CI system of the `develop` by [link](http://opensd
 
 | Job | Trigger | Description |
 |:---|---|---|
-| OpenSDL_PR <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/)   | Every pull request into `develop` (creation, pushing commit or phrase `Rebuild required` | Checks style, static_analyze, compilation, unit tests  |
+| OpenSDL_PR <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/)   | Every pull request into `develop` (creation, pushing commit or phrase `Rebuild required` | Checks style, static_analyze, compilation, unit tests (`-DBUILD_TESTS=ON`) |
 | develop_push_fast <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/)  | Every push into "develop"  | Runs check style, static analyze  |
-| develop_push_build <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/)  | Every push into "develop" | Compiles with key (-DBUILD_TESTS=OFF)  |
+| develop_push_build <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/)  | Every push into "develop" | Compiles with key `-DBUILD_TESTS=OFF`  |
 | develop_push_unit_tests <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/)  | Every push into "develop"  | Compiles with key `-DBUILD_TESTS=ON` and runs unit tests  |
-| develop_nightly <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) | Every night | Builds with key -DBUILD_TESTS=OFF and runs [tests for delivered features](http://opensdl-jenkins.luxoft.com:8080/view/%20delivered%20features/) and smoke tests [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) |
-| develop_nightly_coverage <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) | Every night  | Checks code style, static analyze, compiles with key -DBUILD_TESTS=ON, unit tests, unit tests coverage  |
-| develop_weekly_multibuild <br/>[![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles code with keys: <br/>`EXTENDED_POLICY {PROPRIETARY, EXTERNAL_PROPRIETARY, HTTP}`<br/> `BUILD_TESTS {ON OFF}`<br/> `ENABLE_LOG {ON OFF}`<br/> `ENABLE_SECURITY {ON OFF}` - totally 24 builds |
-
-
-
-# Regression testing 
-
-The purpose of regression testing is to ensure that changes have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
-
-Regression tests run weekly on [Jenkins CI server](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/). CI runs 3 builds with policies and then each build triggers appropriate test.
-
-Policies:
-* EXTERNAL_PROPRIETARY
-* HTTP
-* PROPRIETARY
-
-Test sets:
-```
-https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/policies_happy_paths_EXTERNAL_PROPRIETARY.txt
-https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/policies_happy_paths_HTTP.txt
-https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/policies_happy_paths_PROPRIETARY.txt
-https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/policies_smoke.txt
-https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/rc_CLIMATE_RADIO.txt
-https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt
-```
-
-To change policy run cmake with appropriate keys:
-```
--DEXTENDED_POLICY=EXTERNAL_PROPRIETARY
--DEXTENDED_POLICY=HTTP
--DEXTENDED_POLICY=PROPRIETARY 
-```
-
-List of build jobs:
-* [Regression_EXTERNAL_PROPRIETARY](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY/)
-* [Regression_HTTP](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP/)
-* [Regression_PROPRIETARY](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY/) 
-
-List of test jobs:
-
-- [Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths/)
-- [Regression_HTTP_ATF_happy_paths](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP_ATF_happy_paths)
-- [Regression_PROPRIETARY_ATF_happy_paths](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_happy_paths/)
-- [Regression_PROPRIETARY_ATF_policies_smoke](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_policies_smoke/)
-- [Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO/)
-- [Regression_PROPRIETARY_ATF_smoke](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_smoke/)
+| develop_nightly <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) | Every night | Builds with key `-DBUILD_TESTS=OFF` and runs [tests for delivered features](http://opensdl-jenkins.luxoft.com:8080/view/%20delivered%20features/) and smoke tests [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) |
+| develop_nightly_coverage <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) | Every night  | Checks code style, static analyze, compiles with key `-DBUILD_TESTS=ON`, unit tests, unit tests coverage  |
+| develop_weekly_multibuild <br/>[![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles code with keys: <br/>`EXTENDED_POLICY {PROPRIETARY EXTERNAL_PROPRIETARY HTTP}`<br/> `BUILD_TESTS {ON OFF}`<br/> `ENABLE_LOG {ON OFF}`<br/> `ENABLE_SECURITY {ON OFF}` - totally 24 builds |

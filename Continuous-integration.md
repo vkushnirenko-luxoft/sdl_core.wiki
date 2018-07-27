@@ -7,9 +7,8 @@ The main criteria of proper working development team is the branch "develop" is 
 - static analyze of code
 - compilation
 - unit testing
-- smoke testing // AKutsan : Need additional expalanation what is smoke testing
-- testing of product which shows that feature works properly // AKutsan : Not actual for develop
-- regression testing which shows that delivered features work properly. 
+- smoke testing
+- regression testing. 
 
 Let's look at each item in more detail.
 
@@ -57,7 +56,7 @@ make test
 ```
 
 ## Smoke testing
-Shows that application can start.
+Executes ([smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt)) that aim at ensuring that the most important functions work
 
 ## Testing
 Shows that feature works properly.
@@ -83,18 +82,19 @@ This is free on-line CI system and has limit for running job more than 50 minute
 # Jenkins 
 This runs as dedicated server. It can build and test jobs without limitations. 
 
-The list of checks on Jenkins CI system of the "develop" by [link](http://opensdl-jenkins.luxoft.com:8080/view/develop/):
+The list of checks on Jenkins CI system of the `develop` by [link](http://opensdl-jenkins.luxoft.com:8080/view/develop/):
 
 | Job | Trigger | Description |
-|---|---|---|
-| [develop_nightly](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) | Every night | Builds with key -DBUILD_TESTS=OFF and runs [tests for delivered features](http://opensdl-jenkins.luxoft.com:8080/view/%20delivered%20features/) |
-| [develop_nightly_coverage](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/)  | Every night  | Checks code style, static analyze, compiles with key -DBUILD_TESTS=ON, unit tests, unit tests coverage  |
-| [develop_push_build](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/)  | Every push into "develop" | Compiles with key (-DBUILD_TESTS=OFF) and runs smoke tests [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) |
-| [develop_push_fast](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/)  | Every push into "develop"  | Runs check style, static analyze  |
-| [develop_push_unit_tests](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/)  | Every push into "develop"  | Compiles with key `-DBUILD_TESTS=ON` and runs unit tests  |
-| [develop_weekly_multibuild](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles with keys: <br/>`-DEXTENDED_POLICY=PROPRIETARY`<br/> `-DEXTENDED_POLICY=EXTERNAL_PROPRIETARY`<br/> `-DEXTENDED_POLICY=HTTP`<br/> `-DBUILD_TESTS=ON`<br/> `-DBUILD_TESTS=OFF`<br/> `-DENABLE_LOG=ON`<br/> `-DENABLE_LOG=OFF`<br/> `-DENABLE_SECURITY=ON`<br/> `-DENABLE_SECURITY=OFF`<br/> totally 24 builds |
-| [OpenSDL_PR](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/)  | Every pull request into `develop` (creation, pushing commit or phrase `Rebuild required` | Checks style, static_analyze, compilation, unit tests  |
-| [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) | Triggered by build  job [develop_push_build](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/) | Performs tests from [smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt) |
+|:---|---|---|
+| OpenSDL_PR <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/OpenSDL_PR/)   | Every pull request into `develop` (creation, pushing commit or phrase `Rebuild required` | Checks style, static_analyze, compilation, unit tests  |
+| develop_push_fast <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_fast/)  | Every push into "develop"  | Runs check style, static analyze  |
+| develop_push_build <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/)  | Every push into "develop" | Compiles with key (-DBUILD_TESTS=OFF)  |
+| develop_push_unit_tests <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_unit_tests/)  | Every push into "develop"  | Compiles with key `-DBUILD_TESTS=ON` and runs unit tests  |
+| develop_nightly <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) | Every night | Builds with key -DBUILD_TESTS=OFF and runs [tests for delivered features](http://opensdl-jenkins.luxoft.com:8080/view/%20delivered%20features/) and smoke tests [develop_atf_smoke](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) |
+| develop_nightly_coverage <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) | Every night  | Checks code style, static analyze, compiles with key -DBUILD_TESTS=ON, unit tests, unit tests coverage  |
+| develop_weekly_multibuild <br/>[![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_weekly_multibuild/)  | Weekly  | Only compiles with keys: <br/>`-DEXTENDED_POLICY=PROPRIETARY`<br/> `-DEXTENDED_POLICY=EXTERNAL_PROPRIETARY`<br/> `-DEXTENDED_POLICY=HTTP`<br/> `-DBUILD_TESTS=ON`<br/> `-DBUILD_TESTS=OFF`<br/> `-DENABLE_LOG=ON`<br/> `-DENABLE_LOG=OFF`<br/> `-DENABLE_SECURITY=ON`<br/> `-DENABLE_SECURITY=OFF`<br/> totally 24 builds |
+
+
 
 # Regression testing 
 

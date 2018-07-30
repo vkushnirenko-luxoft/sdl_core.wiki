@@ -71,7 +71,7 @@ Unit testing are performed by jobs:
 * [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly_coverage/) develop_nightly_coverage
 
 ## Smoke testing
-Executing the list of tests [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_atf_smoke/) [smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt) that aim at ensuring that the most important functions work.
+Executing the list of tests [smoke_tests.txt](https://github.com/smartdevicelink/sdl_atf_test_scripts/blob/develop/test_sets/smoke_tests.txt) that aim at ensuring that the most important functions work.
 
 Triggered by: 
 * [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/) develop_push_build

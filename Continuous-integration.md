@@ -77,11 +77,6 @@ Triggered by:
 * [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_push_build/) develop_push_build
 * [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/develop/job/develop_nightly/) develop_nightly
 
-## Testing
-Executing the list of feature tests. The listed in [test sets](https://github.com/smartdevicelink/sdl_atf_test_scripts/tree/develop/test_sets).
-
-Performed by feature jobs. Does not start on `develop`
-
 ## Regression testing 
 The purpose of regression testing is to ensure that changes have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
 

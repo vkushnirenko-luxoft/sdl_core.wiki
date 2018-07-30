@@ -85,18 +85,32 @@ Performed by feature jobs. Does not start on `develop`
 ## Regression testing 
 The purpose of regression testing is to ensure that changes have not introduced new faults. One of the main reasons for regression testing is to determine whether a change in one part of the software affects other parts of the software.
 
-Regression tests run weekly on [Jenkins CI server](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/). CI runs 3 builds with different policies and then each build triggers appropriate test.
-* EXTERNAL_PROPRIETARY
-* HTTP
-* PROPRIETARY
+Regression test jobs run weekly on [Jenkins CI server](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/). First CI runs builds with a policy:   
 
-Run next test set:
+[//]: # (List of regression build jobs)
 
-| ATF test Status | Test set | EXTENDED_POLICY | Build Status |
-|--------------|----------|-----------------|-------------|
-| [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths) | policies_happy_paths_EXTERNAL_PROPRIETARY.txt | EXTERNAL_PROPRIETARY | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY/) |
-| [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP_ATF_happy_paths/) | policies_happy_paths_HTTP.txt | HTTP | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP/) |
-| [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_happy_paths/) <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO/) <br/>[![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_policies_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_policies_smoke/) <br/> [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_smoke/) | policies_happy_paths_PROPRIETARY.txt <br/> rc_CLIMATE_RADIO.txt <br/> policies_smoke.txt <br/> smoke_tests.txt | PROPRIETARY | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY/) |
+1. [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY/) EXTERNAL_PROPRIETARY
+2. [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP/) HTTP
+3. [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY/) PROPRIETARY
+
+ and then each build triggers appropriate test jobs:
+
+[//]: # ( table of test jobs )
+
+| № | Status | Test set| Test set description |
+|-|-|-|-|
+| 1.1 | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_EXTERNAL_PROPRIETARY_ATF_happy_paths) | policies_happy_paths_EXTERNAL_PROPRIETARY.txt | A huge test set to verify Policies functionality for EXTERNAL_PROPRIETARY flow of SDL |
+| 2.1 | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_HTTP_ATF_happy_paths/) | policies_happy_paths_HTTP.txt | Test set to verify Policies functionality for HTTP flow of SDL |
+| 3.1 | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_happy_paths/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_happy_paths/) | policies_happy_paths_PROPRIETARY.txt | Test set to verify Policies functionality for PROPRIETARY flow of SDL |
+| 3.2 | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_rc_CLIMATE_RADIO/) | rc_CLIMATE_RADIO.txt | Test set to verify Remote Control functionality of SDL for CLIMATE and RADIO modules |
+| 3.3 | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_policies_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_policies_smoke/) | policies_smoke.txt | Smoke test set to verify Policies functionality for PROPRIETARY flow of SDL. This is reduced one of policies_happy_paths_PROPRIETARY |
+| 3.4 | [![Build Status](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_smoke/badge/icon)](http://opensdl-jenkins.luxoft.com:8080/view/%20Regression/job/Regression_PROPRIETARY_ATF_smoke/) | smoke_tests.txt | Smoke test set verify the following SDL functionality:
+  *   APIs (happy path cases for 45 RPCs)
+  *   Heartbeat
+  *   Policy table update
+  *   Mobile application registration
+  *   Resumption
+  *   Shutdown (Ignition Off and Master Reset) |
 
 # Why CI system?
 
@@ -117,6 +131,8 @@ This is free on-line CI system and has limit for running job more than 50 minute
 This runs as dedicated server. It can build and test jobs without limitations. 
 
 The list of checks on Jenkins CI system of the `develop` by [link](http://opensdl-jenkins.luxoft.com:8080/view/develop/):
+
+[//]: # ( Table of develop build jobs)
 
 | Job | Trigger | Description |
 |:---|---|---|

@@ -1,10 +1,10 @@
 [1. Introduction](#1-introduction) <br>
-[2. Definitions](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#2-definitions)<br>
-[3. Build jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#3-build-jobs)<br>
-[4. Test jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#4-test-jobs)<br>
-[5. Triggers](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#5-triggers)<br>
-[6. Github PR status](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#6-github-pr-status)<br>
-[7. Notifications](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#7-notifications)<br>
+[2. Definitions](#2-definitions)<br>
+[3. Build jobs](#3-build-jobs)<br>
+[4. Test jobs](#4-test-jobs)<br>
+[5. Triggers](#5-triggers)<br>
+[6. Github PR status](#6-github-pr-status)<br>
+[7. Notifications](#7-notifications)<br>
 
 # 1. Introduction
 

@@ -8,7 +8,11 @@
 
 # 1. Introduction
 
-The main criteria of correct development process is that branch develop is built and tested with success status. Jenkins runs develop builds every night, every new commit and every new pull request. Jenkins web console consists the view ["develop"](http://opensdl-jenkins.luxoft.com:8080/view/develop/) which includes all jobs related to the branch "develop".
+The main criteria of correct development process is that branch develop is built and tested with success status. 
+
+Every PR is checked by two independent CI systems: Jenkins and Travis. 
+
+Jenkins runs develop builds every night, every new commit and every new pull request. Jenkins web console consists the view ["develop"](http://opensdl-jenkins.luxoft.com:8080/view/develop/) which includes all jobs related to the branch "develop".
 
 # 2. Definitions
 

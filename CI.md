@@ -22,6 +22,10 @@ The main criteria of correct development process is that branch develop is built
 
 # 3. Build jobs
 
+The main page of Jenkins CI is shown below
+
+![CI](https://github.com/vkushnirenko-luxoft/images/blob/master/develop.png)
+
 Branch "develop" has a set of jobs
 
 | Job name | Trigger | Description | Github PR status |

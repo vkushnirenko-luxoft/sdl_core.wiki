@@ -1,10 +1,10 @@
 [1. Introduction](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI#1-introduction) <br>
-[2. Definitions](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#2-definitions)<br>
-[3. Build jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#3-build-jobs)<br>
-[4. Test jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#4-test-jobs)<br>
-[5. Triggers](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#5-triggers)<br>
-[6. Github PR status](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#6-github-pr-status)<br>
-[7. Notifications](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#7-notifications)<br>
+[2. Definitions](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/#2-definitions)<br>
+[3. Build jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/#3-build-jobs)<br>
+[4. Test jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/#4-test-jobs)<br>
+[5. Triggers](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/#5-triggers)<br>
+[6. Github PR status](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/#6-github-pr-status)<br>
+[7. Notifications](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/#7-notifications)<br>
 
 # 1. Introduction
 

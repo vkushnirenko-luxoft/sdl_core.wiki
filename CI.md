@@ -1,4 +1,4 @@
-[1. Introduction](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI#1-introduction) <br>
+[1. Introduction](#1-introduction) <br>
 [2. Definitions](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#2-definitions)<br>
 [3. Build jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#3-build-jobs)<br>
 [4. Test jobs](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/CI/#4-test-jobs)<br>

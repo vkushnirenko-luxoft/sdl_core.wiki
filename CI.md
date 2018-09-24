@@ -5,7 +5,6 @@
 [5. Triggers](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#5-triggers)<br>
 [6. Github PR status](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#6-github-pr-status)<br>
 [7. Notifications](https://github.com/vkushnirenko-luxoft/sdl_core/wiki/Jenkins-CI/_edit#7-notifications)<br>
-[8. Related articles]()<br>
 
 # 1. Introduction
 

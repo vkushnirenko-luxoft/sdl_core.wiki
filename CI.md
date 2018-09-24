@@ -55,7 +55,7 @@ There are 3 types of triggers:
 
 # 6. Github PR status
 
-| PR is successful | PR is failed |
+| PR has successful checks only | PR has failed checks |
 |----|----|
 |![success](https://github.com/vkushnirenko-luxoft/images/raw/master/pr_status.png)|![failed](https://github.com/vkushnirenko-luxoft/images/raw/master/pr_status_f.png) |
 

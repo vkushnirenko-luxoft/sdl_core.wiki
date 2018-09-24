@@ -10,7 +10,7 @@
 
 The main criteria of correct development process is that branch develop is built and tested with success status. 
 
-Every PR is checked by two independent CI systems: Jenkins and Travis. 
+Every PR is checked by two independent CI systems: [Jenkins](http://opensdl-jenkins.luxoft.com:8080/) and [Travis](https://travis-ci.org/smartdevicelink/sdl_core). 
 
 Jenkins builds the branch "develop" every night, every new commit and every new pull request. Jenkins web console consists the view ["develop"](http://opensdl-jenkins.luxoft.com:8080/view/develop/) which includes all jobs related to the branch "develop".
 
